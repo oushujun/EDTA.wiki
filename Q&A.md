@@ -1,4 +1,4 @@
-Welcome to the EDTA wiki! Here I will put down some general information and Q&As about EDTA. I will continue to update this page when I think of something to share or someone asked me good questions. You may use the search function to find your keywords if the page gets too busy.
+You may use the search function to find your keywords if the page gets too busy.
 
 1. **What do "TE_homo_xxx" and "TE_struc_xxx" mean?**   
 "TE_homo_xxx" means this entry is annotated based on homology to the TE library. "TE_struc_xxx" means this entry is annotated by structural methods.
