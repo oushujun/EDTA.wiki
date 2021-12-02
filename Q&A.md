@@ -4,7 +4,7 @@ You may use the search function to find your keywords if the page gets too busy.
 "TE_homo_xxx" means this entry is annotated based on homology to the TE library. "TE_struc_xxx" means this entry is annotated by structural methods.
 
 2. **Why do some annotations have directions (+/-) and some do not?**  
-All homology-based annotations ("TE_homo_xxx") should have directions as assigned by RepeatMasker. The TE library entry is assumed as + when assigning the direction. However, this is certainly not the correct assignment.
+All homology-based annotations ("TE_homo_xxx") should have directions as assigned by RepeatMasker. The TE library entry is assumed as + when assigning the direction. However, this is certainly not always the correct assignment.
 Some structural-based LTR annotations ("TE_struc_xxx") may have directions. The direction is determined by the consensus direction of coding sequences in the element. For elements lacking coding sequences or do not have consensus coding directions, their direction is labeled "?".
 All structural-based TIR transposons do not have directions and are labeled ".". All structural-based Helitrons have directions.
 
