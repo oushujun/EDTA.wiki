@@ -18,4 +18,11 @@ You may use the `--evaluation 1` parameter to obtain the annotation consistency.
 5. **How to improve the annotation quality?**  
 There are some ad hoc ways to improve the annotation quality. Because EDTA has low power to annotate SINEs and LINEs, getting this part right is challenging for genomes with high proportions of SINEs/LINEs.  
 I recommend manually preparing a SINE/LINE library of your species and giving it to EDTA (`--curatedlib file.fasta`). This way will significantly improve both SINE/LINE and other TEs. As far as I know, there is a [SNIE database](https://sines.eimb.ru/) that collects some curated SINE sequences. NCBI is a also good place to [look at](https://www.ncbi.nlm.nih.gov/nuccore/?term=long+interspersed+nuclear+element). There is a nice annotation pipeline for de novo SINE annotations recently [published](https://academic.oup.com/plphys/advance-article/doi/10.1093/plphys/kiab524/6430992). You may also do a more generic google search regarding your species.  
-For post hoc improvements, you may filter out those single-copy elements at the sacrifice of sensitivity.
+For post hoc improvements, you may filter out those single-copy elements at the expense of sensitivity.
+
+6. **Can EDTA annotate non-TE repeats? For example, telomeric repeat, centromeric repeat, knob repeat**
+Yes, but not in a  de-novo fashion. You may identify non-TE repeats manually and provide them to EDTA as a curated library (`--curatedlib file.fasta`), then EDTA will use `RepeatMasker` to annotate sequences "similar" to these repeats, allowing divergence not exceeding 40%. If the provided repeat sequence is "too short", for example, a 7-bp telomeric repeat, then they will not be utilized by `RepeatMasker` and thus the final annotation won't have these annotations.
+
+Upcoming items:
+Where can I find the superfamily, family information for an annotated TE
+Why are LTRs (multiple lines) and TIRs (single line) represented differently in the output file?
