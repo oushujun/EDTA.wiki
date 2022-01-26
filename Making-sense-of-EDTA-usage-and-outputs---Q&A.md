@@ -23,6 +23,9 @@ For post hoc improvements, you may filter out those single-copy elements at the 
 6. **Can EDTA annotate non-TE repeats? For example, telomeric repeat, centromeric repeat, knob repeat**
 Yes, but not in a  de-novo fashion. You may identify non-TE repeats manually and provide them to EDTA as a curated library (`--curatedlib file.fasta`), then EDTA will use `RepeatMasker` to annotate sequences "similar" to these repeats, allowing divergence not exceeding 40%. If the provided repeat sequence is "too short", for example, a 7-bp telomeric repeat, then they will not be utilized by `RepeatMasker` and thus the final annotation won't have these annotations.
 
+7. **Why the results of multiple runs are different?**
+Because the library-making process in EDTA is random (./util/cleanup_nested.pl). This represents the uncertainty we are facing when trying to select for representative sequences. Fortunately, the differences are not very big as far as we observed. See more discussions [#246](https://github.com/oushujun/EDTA/issues/246).
+
 Upcoming items:
 Where can I find the superfamily, family information for an annotated TE
 Why are LTRs (multiple lines) and TIRs (single line) represented differently in the output file?
