@@ -20,13 +20,13 @@ There are some ad hoc ways to improve the annotation quality. Because EDTA has l
 I recommend manually preparing a non-redundant SINEs/LINEs library of your species and giving it to EDTA (`--curatedlib lib.fasta`). This will significantly improve the annotation of both SINEs/LINEs and other TEs. As far as I know, there is a [SNIE database](https://sines.eimb.ru/) that collects some curated SINE sequences. NCBI is also a good place to [look at](https://www.ncbi.nlm.nih.gov/nuccore/?term=long+interspersed+nuclear+element). There is a nice annotation pipeline for de novo SINE annotations recently [published](https://academic.oup.com/plphys/advance-article/doi/10.1093/plphys/kiab524/6430992). You may also do a more generic google search regarding your species.  
 For post hoc improvements, you may filter out those single-copy elements at the expense of sensitivity.
 
-1. **Can EDTA annotate non-TE repeats? For example, telomeric repeat, centromeric repeat, knob repeat**  
+1. **Can EDTA annotate non-TE repeats?** For example, telomeric repeat, centromeric repeat, knob repeat  
 Yes, but not in a  de-novo fashion. You may identify or collect non-TE repeats manually and provide them to EDTA as a curated library (`--curatedlib lib.fasta`), then EDTA will use `RepeatMasker` to annotate sequences similar (≤40% divergence) to these repeats. If the provided repeat sequence is "too short", for example, a 7-bp telomeric repeat, they will not be utilized by `RepeatMasker`, and thus, the final annotation won't have these annotations.
 
 1. **Why the results of multiple runs are different?**  
 Because the library-making process in EDTA is random (`./util/cleanup_nested.pl`). This represents the uncertainty we are facing when trying to select representative sequences. Fortunately, the differences are not very big as far as we observed. See more discussions [#246](https://github.com/oushujun/EDTA/issues/246).
 
-1. **How to interpret the annotation GFF3 file?**
+1. **How to interpret the annotation GFF3 file?**  
 EDTA produces two GFF3 files: `genome.mod.EDTA.intact.gff3` and `genome.mod.EDTA.TEanno.gff3`. The First file collects all structurally intact TEs. The second file contains both structurally intact and fragmented TEs and represents whole-genome TE annotation. Thus, the first file is a subset of the second file. Here is a sample of the `genome.mod.EDTA.TEanno.gff3` file:  
 ```
 Tzi8_chr1       EDTA    Gypsy_LTR_retrotransposon       217199  217303  468     -       .       ID=TE_homo_200;Name=hute_AC204317_8199;Classification=LTR/Gypsy;Sequence_ontology=SO:0002265;Identity=0.762;Method=homology
