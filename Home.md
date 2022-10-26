@@ -4,3 +4,5 @@ Welcome to the EDTA wiki! Here I will put down some general information and Q&As
 
 [Making sense of EDTA usage and outputs Q&A](https://github.com/oushujun/EDTA/wiki/Making-sense-of-EDTA-usage-and-outputs---Q&A)
 
+[Calculate LAI from EDTA GFF3 files](https://github.com/oushujun/EDTA/wiki/Calculate-LAI-from-EDTA-GFF3-files)
+
