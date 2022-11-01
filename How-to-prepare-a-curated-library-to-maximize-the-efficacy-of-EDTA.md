@@ -26,7 +26,7 @@ Following are the items that can maximize your efforts spent on curation.
   > \>Arabidopsis_telomere#telomere/telomere  
   > TTTAGGGTTTAGGGTTTAGGGTTTAGGG
 4. tandem repeats that are known abundant in your species. If the repeat unit is shorter than 10bp, you may need to include multiple copies as well.
-8. Chloroplast and mitochondrion sequences. In general, these are highly repetitive sequences in your sequencing data.
+8. Chloroplast and mitochondrion sequences. In general, these are highly repetitive sequences in your sequencing data. You may need to rethink if you want it in the repeat library or not. Becasue plastic genomes contain functional genes and some are homologous to the nuclear genome, having plastic genomes in your repeat library means these sequences/genes will be masked. If your study only concerns the correctness of TE annotation, including them will be helpful, otherwise this may affect your gene annotation.
 5. centromere
 6. SINE
 7. LINE
