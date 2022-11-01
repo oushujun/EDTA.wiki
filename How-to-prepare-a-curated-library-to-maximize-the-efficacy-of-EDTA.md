@@ -26,7 +26,9 @@ Following are the items that can maximize your efforts spent on curation.
   > \>Arabidopsis_telomere#telomere/telomere  
   > TTTAGGGTTTAGGGTTTAGGGTTTAGGG
 4. tandem repeats that are known abundant in your species. If the repeat unit is shorter than 10bp, you may need to include multiple copies as well.
+8. Chloroplast and mitochondrion sequences. In general, these are highly repetitive sequences in your sequencing data.
 5. centromere
 6. SINE
 7. LINE
+
 
