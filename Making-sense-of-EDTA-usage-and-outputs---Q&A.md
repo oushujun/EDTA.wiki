@@ -1,5 +1,15 @@
 If the page gets too busy, you may use the search function to find your keywords.
 
+1. **How to prepare the CDS file?**  
+Using nucleotide coding sequences (CDS) will help to remove gene-like sequences in the TE library. Please use only CDS and no more, because TEs are sometimes present in untranslated regions (UTRs) and introns, and using these sequences will also remove TE sequences in the TE library and reduce the sensitivity. CDS is optional in EDTA but required in panEDTA because the error could propagate when multiple genomes are annotated. To fulfill the CDS requirement in panEDTA, at least one CDS file is needed (See more discussions in [#312](https://github.com/oushujun/EDTA/issues/312)). You may do one of the following:
+
+    1. use CDS from a closely related species.  
+    1. use a first-pass gene prediction from one of the genomes.  
+    1. use the Arabidopsis/Rice/Drosophila/Human/Yeast/other model species CDS file.  
+    1. use the toy CDS file in the test folder.   
+
+    i and ii will give you power to remove gene-related sequences in the result; iii will give you some power to remove conserved genes because model species could be distant from your species; iv is just a bypass solution (not recommended).
+
 1. **What's the difference between different GFF files?**  
 You will get three GFF files when the `--anno 1` parameter is used.
     * `genome.fa.mod.EDTA.intact.gff3`: This file contains only structurally intact TEs including LTRs, TIRs, and Helitrons in the genome. Entries in this file could be overlapping due to the nesting nature of TEs (a TE inserted into another TE). Of course, misannotations may also result in overlapping entries.
@@ -98,7 +108,7 @@ For post hoc improvements, you may filter out those single-copy elements at the 
 1. **Can EDTA annotate non-TE repeats?** For example, telomeric repeat, centromeric repeat, knob repeat  
 Yes, but not in a  de-novo fashion. You may identify or collect non-TE repeats manually and provide them to EDTA as a curated library (`--curatedlib lib.fasta`), then EDTA will use `RepeatMasker` to annotate sequences similar (≤40% divergence) to these repeats. If the provided repeat sequence is "too short", for example, a 7-bp telomeric repeat, they will not be utilized by `RepeatMasker`, and thus, the final annotation won't have these annotations.
 
-1. **Why the results of multiple runs are different?**  
+1. **Why the results of multiple runs are slightly different?**  
 Because the library-making process in EDTA is random (`./util/cleanup_nested.pl`). This represents the uncertainty we are facing when trying to select representative sequences. Fortunately, the differences are not very big as far as we observed. See more discussions [#246](https://github.com/oushujun/EDTA/issues/246).
 
 
