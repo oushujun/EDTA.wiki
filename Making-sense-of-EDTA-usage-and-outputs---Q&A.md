@@ -1,7 +1,7 @@
 If the page gets too busy, you may use the search function to find your keywords.
 
 1. **How to prepare the CDS file?**  
-Using nucleotide coding sequences (CDS) will help to remove gene-like sequences in the TE library. Please use only CDS and no more, because TEs are sometimes present in untranslated regions (UTRs) and introns, and using these sequences will also remove TE sequences in the TE library and reduce the sensitivity. CDS is optional in EDTA but required in panEDTA because the error could propagate when multiple genomes are annotated. To fulfill the CDS requirement in panEDTA, at least one CDS file is needed (See more discussions in [#312](https://github.com/oushujun/EDTA/issues/312)). You may do one of the following:
+Using nucleotide coding sequences (CDS) will help to remove gene-like sequences in the TE library. Please use only CDS and no more, because TEs are sometimes present in untranslated regions (UTRs) and introns, and using these sequences will also remove TE sequences in the TE library and reduce the sensitivity. CDS is optional in EDTA but required in panEDTA because the error could propagate when multiple genomes are annotated. To fulfill the CDS requirement in panEDTA, at least one CDS file is needed (See more discussions in [#312](https://github.com/oushujun/EDTA/issues/312)). It's OK even if the CDS file contains some TE-like coding sequences because they will be cleaned by TEsorter and RepeatMasker before being used to clean the TE library. You may do one of the following:
 
     1. use CDS from a closely related species.  
     1. use a first-pass gene prediction from one of the genomes.  
