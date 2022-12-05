@@ -10,6 +10,6 @@ If you don't have the LTR_retriever `.pass.list` file or the RepeatMasker `.out`
 `for genome in genome1.fasta genome2.fasta; do perl -nle 'my ($chr, $s, $e, $anno, $dir, $supfam)=(split)[0,1,2,3,8,12]; print "10000 0.001 0.001 0.001 $chr $s $e NA $dir $anno $supfam"' $genome.mod.EDTA.TEanno.struc.bed > $genome.out.EDTA.TEanno.out & done`
 
 ### 4. run LAI
-`for i in genome1.fasta genome2.fasta; do nohup perl ~/bin/LTR_retriever/LAI -genome $i -intact $i.mod.EDTA.TEanno.LTR.pass.list -all $i.out.EDTA.TEanno.out -q -t 7 & done`
+`for genome in genome1.fasta genome2.fasta; do nohup perl ~/bin/LTR_retriever/LAI -genome $genome -intact $genome.mod.EDTA.TEanno.LTR.pass.list -all $genome.out.EDTA.TEanno.out -q -t 7 & done`
 
 There maybe slight differences for LAIs calculated from the original way and this altinative way. The differences less than 1 are negligible. 
