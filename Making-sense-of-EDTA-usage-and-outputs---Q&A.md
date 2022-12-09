@@ -65,7 +65,7 @@ Structurally intact LTR elements contain the following structural features annot
     * `lLTR`: Left long terminal repeat.
     * `LTRRT`: The whole LTR retrotransposon containing lLTR, internal region, and rLTR.
     * `rLTR`: Right long terminal repeat.
-    * `rTSD`: Right target site duplication. This is actually not part of the LTR element but a 4-6bp short repeat created during the insertion of the LTR.
+    * `rTSD`: Right target site duplication. This is actually not part of the LTR element but a 4-6bp short repeat created during the insertion of the LTR.  
 Structurally intact TIR elements have TSD and TIR information in the `attributes` field of the file.
 
 1. **Why do some TE families have coordinates as their names? e.g., ID=TE_struc_37;Name=Chr2:800875..805238;Classification=DNA/DTT**  
