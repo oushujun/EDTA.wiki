@@ -9,3 +9,8 @@ This error means `RepeatMasker` is not correctly installed/configured. If you in
 2. `gt is not found in the genometools path ./!` [#309](https://github.com/oushujun/EDTA/issues/309)  
 EDTA looks for dependencies from $ENV. You may want to check if `gt` is available through $ENV. If you installed EDTA through conda and still have this error, you may want to check your $PATH in the ~/.bashrc file and see if anything supersedes the default conda $ENV. 
 
+1. TIR_Learner error: Python 3.6 in the conda environment is mocked by a previously installed python outside of conda. [#14](https://github.com/oushujun/EDTA/issues/14#issuecomment-1367315053)  
+It could be solved by using: `export PYTHONNOUSERSITE=True`
+
+    Solution was found here: https://stackoverflow.com/questions/55089352/anaconda-does-not-use-package-from-activated-environment  
+    Similar problem and explanation: https://github.com/conda/conda/issues/6018
